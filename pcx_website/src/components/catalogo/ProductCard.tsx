@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Cable, Cpu, Code2, Keyboard, MessageCircle, Monitor, Package } from "lucide-react";
+import { ArrowRight, Cable, Cpu, Code2, Keyboard, MessageCircle, Monitor, Package, Tag } from "lucide-react";
 import { CATEGORIAS, SUBCATEGORIAS } from "@/sanity/lib/categorias";
 import { urlFor } from "@/sanity/lib/image";
 import type { Producto } from "@/sanity/lib/catalogo";
@@ -12,6 +12,8 @@ const ICONOS: Record<string, typeof Package> = {
   cables: Cable,
   software: Code2,
 };
+
+const formatoPrecio = new Intl.NumberFormat("es-AR", { maximumFractionDigits: 0 });
 
 export default function ProductCard({
   producto,
@@ -60,13 +62,24 @@ export default function ProductCard({
         {/* Precio o botón de consulta (mt-auto alinea esta zona entre tarjetas) */}
         <div className="mt-auto pt-5">
           {producto.precio != null ? (
-            <p className="text-2xl font-medium">
-              {new Intl.NumberFormat("es-AR", {
-                style: "currency",
-                currency: "ARS",
-                maximumFractionDigits: 0,
-              }).format(producto.precio)}
-            </p>
+            <div className="relative overflow-hidden rounded-xl bg-gradient-to-br from-orange-50 via-orange-50/70 to-white px-4 py-3.5">
+              {/* círculo decorativo */}
+              <div className="pointer-events-none absolute -right-5 -top-7 size-24 rounded-full bg-orange-100/80" />
+
+              <div className="relative">
+                <span className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-orange-700/70">
+                  <Tag className="size-3" />
+                  Precio
+                </span>
+                <div className="mt-1 flex items-baseline gap-1.5 text-orange-600">
+                  <span className="text-xl font-semibold">$</span>
+                  <span className="text-3xl font-extrabold leading-none tracking-tight">
+                    {formatoPrecio.format(producto.precio)}
+                  </span>
+                  <span className="text-xs font-medium text-orange-700/60">ARS</span>
+                </div>
+              </div>
+            </div>
           ) : (
             <a
               href={urlConsulta}
@@ -78,9 +91,20 @@ export default function ProductCard({
               Consultar precio
             </a>
           )}
-          <p className="mt-2 text-center text-xs text-neutral-500">
-            Disponibilidad a confirmar
-          </p>
+
+          <div className="mt-3 flex justify-center">
+            {producto.disponible === true ? (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700">
+                <span className="size-1.5 rounded-full bg-emerald-500" />
+                Disponible
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-medium text-neutral-500">
+                <span className="size-1.5 rounded-full bg-neutral-400" />
+                Disponibilidad a confirmar
+              </span>
+            )}
+          </div>
         </div>
 
         <Link
