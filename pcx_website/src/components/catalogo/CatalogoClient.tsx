@@ -60,7 +60,7 @@ export default function CatalogoClient({
   const items = [{ value: "todos", label: "Todos los productos" }, ...CATEGORIAS];
 
   return (
-    <div className="bg-neutral-100 text-neutral-900">
+    <div className="overflow-x-hidden bg-neutral-100 text-neutral-900">
       {/* Header oscuro con buscador */}
       <section className="border-b-2 border-orange-600 bg-neutral-900 text-white">
         <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
@@ -90,11 +90,11 @@ export default function CatalogoClient({
           <span className="text-neutral-700">Catálogo</span>
         </nav>
 
-        <div className="grid gap-8 lg:grid-cols-[256px_1fr]">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[256px_minmax(0,1fr)]">
           {/* Sidebar */}
-          <aside>
+          <aside className="min-w-0">
             <h2 className="mb-4 text-lg font-semibold">Categorías</h2>
-            <ul className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:gap-1 lg:overflow-visible lg:pb-0">
+            <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-0 lg:pb-0">
               {items.map((c) => {
                 const activa = categoria === c.value;
                 const subs = activa
@@ -107,7 +107,7 @@ export default function CatalogoClient({
                       <button
                         type="button"
                         onClick={() => elegirCategoria(c.value)}
-                        className={`flex w-full items-center justify-between gap-6 rounded-md px-4 py-3 text-left text-sm transition ${
+                        className={`flex w-full items-center justify-between gap-6 whitespace-nowrap rounded-md px-4 py-3 text-left text-sm transition ${
                           activa && !subcategoria
                             ? "bg-orange-100 font-semibold text-orange-800"
                             : activa
@@ -130,7 +130,7 @@ export default function CatalogoClient({
                           <button
                             type="button"
                             onClick={() => setSubcategoria(subActiva ? null : s.value)}
-                            className={`flex w-full items-center justify-between gap-6 rounded-md px-4 py-2 text-left text-sm transition ${
+                            className={`flex w-full items-center justify-between gap-6 whitespace-nowrap rounded-md px-4 py-2 text-left text-sm transition ${
                               subActiva
                                 ? "bg-orange-100 font-semibold text-orange-800"
                                 : "text-neutral-600 hover:bg-neutral-200"
@@ -165,7 +165,7 @@ export default function CatalogoClient({
           </aside>
 
           {/* Contenido */}
-          <section>
+          <section className="min-w-0">
             <div className="flex flex-wrap items-start justify-between gap-4">
               <div>
                 <h2 className="text-3xl font-semibold">{tituloActual}</h2>
@@ -200,7 +200,7 @@ export default function CatalogoClient({
                   : "No encontramos productos con ese filtro."}
               </p>
             ) : (
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {filtrados.map((p) => (
                   <ProductCard key={p._id ?? p.slug} producto={p} whatsapp={whatsapp} />
                 ))}

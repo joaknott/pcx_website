@@ -1,5 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { SanityImageSource } from "@sanity/image-url";
+import type { PortableTextBlock } from "@portabletext/react";
 import { client } from "./client";
 import type { CategoriaValue } from "./categorias";
 
@@ -16,11 +17,22 @@ export type Producto = {
   estado?: "nuevo" | "usado" | "reacondicionado";
   disponible?: boolean;
   imagen?: SanityImageSource;
+  // solo se traen en el detalle
+  imagenes?: SanityImageSource[];
+  descripcionDetallada?: PortableTextBlock[];
+  especificaciones?: { label: string; valor: string }[];
 };
 
 const CAMPOS = `
   _id, nombre, "slug": slug.current, categoria, subcategoria, badge, descripcionCorta, descripcion,
   precio, estado, disponible, "imagen": imagenes[0]
+`;
+
+const CAMPOS_DETALLE = `
+  ${CAMPOS},
+  imagenes,
+  descripcionDetallada,
+  especificaciones
 `;
 
 export async function getProductos(): Promise<Producto[]> {
@@ -37,7 +49,7 @@ export async function getProducto(slug: string): Promise<Producto | null> {
   cacheLife("minutes");
   cacheTag("productos", `producto-${slug}`);
   return client.fetch<Producto | null>(
-    `*[_type == "producto" && slug.current == $slug][0]{${CAMPOS}}`,
+    `*[_type == "producto" && slug.current == $slug][0]{${CAMPOS_DETALLE}}`,
     { slug },
   );
 }
