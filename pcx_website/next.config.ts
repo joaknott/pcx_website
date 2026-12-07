@@ -20,6 +20,12 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      { source: "/index.php", destination: "/", permanent: true },
+      { source: "/index.php/:path*", destination: "/", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;
