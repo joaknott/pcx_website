@@ -1,8 +1,20 @@
 import { client } from "./client";
 import { groq } from "next-sanity";
 
-export type ConfiguracionSitio = { whatsapp?: string } | null;
-
+export type ConfiguracionSitio = {
+  whatsapp?: string;
+  seccionSistemas?: {
+    heroEtiqueta?: string;
+    heroTitulo?: string;
+    heroBajada?: string;
+    heroNotas?: string[];
+    pasos?: { titulo: string; descripcion: string }[];
+    preguntasGenerales?: { pregunta: string; respuesta: string }[];
+    ctaTitulo?: string;
+    ctaBajada?: string;
+    ctaBoton?: string;
+  };
+} | null;
 export const configuracionSitioQuery = groq`
   *[_type == "configuracionSitio"][0]{
     whatsapp,
@@ -13,7 +25,8 @@ export const configuracionSitioQuery = groq`
     heroTitulo,
     heroSubtitulo,
     heroImagen,
-    "heroVideoUrl": heroVideo.asset->url
+    "heroVideoUrl": heroVideo.asset->url,
+    seccionSistemas
   }
 `;
 
@@ -39,12 +52,12 @@ export const productosQuery = groq`
 `;
 export const conteosCatalogoQuery = groq`
 {
-  "total": count(*[_type == "producto" && disponible == true]),
+  "total": count(*[_type == "producto" && disponible == true]) + count(*[_type == "sistema"]),
   "categorias": {
     "computadoras": count(*[_type == "producto" && disponible == true && categoria == "computadoras"]),
     "perifericos": count(*[_type == "producto" && disponible == true && categoria == "perifericos"]),
     "componentes": count(*[_type == "producto" && disponible == true && categoria == "componentes"]),
-    "software": count(*[_type == "producto" && disponible == true && categoria == "software"])
+    "software": count(*[_type == "sistema"])
   },
   "subcategorias": {
     "teclados": count(*[_type == "producto" && disponible == true && subcategoria == "teclados"]),

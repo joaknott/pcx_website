@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -9,6 +8,7 @@ import { useState } from "react";
 
 const links = [
   { href: "/", label: "Inicio" },
+  { href: "/sistemas", label: "Sistemas", nuevo: true },
   { href: "/catalogo", label: "Catálogo" },
   { href: "/reparaciones", label: "Solicitar reparación" },
 ];
@@ -21,11 +21,17 @@ export default function Navbar({ whatsappUrl }: { whatsappUrl: string }) {
     href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 
   const linkClass = (href: string) =>
-    `rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+    `inline-flex items-center rounded-md px-3 py-2 text-sm font-medium transition-colors ${
       isActive(href)
         ? "text-accent"
         : "text-muted hover:text-text"
     }`;
+
+  const etiquetaNuevo = (
+    <span className="ml-1.5 rounded bg-accent px-1.5 py-0.5 text-[10px] font-bold uppercase leading-none text-black">
+      Nuevo
+    </span>
+  );
 
   return (
     <nav className="sticky top-0 z-40 border-b border-border bg-bg/90 backdrop-blur">
@@ -54,6 +60,7 @@ export default function Navbar({ whatsappUrl }: { whatsappUrl: string }) {
               className={linkClass(l.href)}
             >
               {l.label}
+              {l.nuevo && etiquetaNuevo}
             </Link>
           ))}
           <a
@@ -92,6 +99,7 @@ export default function Navbar({ whatsappUrl }: { whatsappUrl: string }) {
               className={linkClass(l.href)}
             >
               {l.label}
+              {l.nuevo && etiquetaNuevo}
             </Link>
           ))}
           <a

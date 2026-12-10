@@ -35,6 +35,31 @@ const CAMPOS_DETALLE = `
   especificaciones
 `;
 
+export type Sistema = {
+  _id: string;
+  nombre: string;
+  slug: string;
+  badge?: string;
+  destacado?: boolean;
+  descripcionCorta: string;
+  puntosClave?: string[];
+  tags?: string[];
+  imagenes?: any[];
+};
+
+//ahora la query para los sistemas
+export const SISTEMAS_QUERY = `*[_type == "sistema"] | order(destacado desc, orden asc){
+  _id, nombre, "slug": slug.current, badge, destacado,
+  descripcionCorta, puntosClave, tags, imagenes
+}`;
+
+export async function getSistemas(): Promise<Sistema[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("sistemas");
+  return client.fetch<Sistema[]>(SISTEMAS_QUERY);
+}
+
 export async function getProductos(): Promise<Producto[]> {
   "use cache";
   cacheLife("minutes");
