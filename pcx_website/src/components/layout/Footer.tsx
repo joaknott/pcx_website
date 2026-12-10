@@ -78,9 +78,29 @@ export default async function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 py-4 text-center text-xs text-white/40">
-        © {new Date().getFullYear()} PCX Computación. Todos los derechos reservados.
+      
+    <div className="border-t border-white/10 px-4 py-4">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
+
+        <p className="text-xs text-white/40">
+          © {new Date().getFullYear()} PCX Computación.
+          Todos los derechos reservados.
+        </p>
+
+        <p className="text-xs text-white/40">
+          Diseño y desarrollo web por{" "}
+          <a
+            href="mailto:TU_CORREO"
+            className="font-semibold text-white/70 transition-colors hover:text-orange-500"
+            title="Contactar a Nodel Integrations"
+          >
+            Nodel Integrations
+          </a>
+        </p>
+
       </div>
+    </div>
+
     </footer>
   );
 }
